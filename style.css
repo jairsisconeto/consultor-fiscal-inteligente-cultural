@@ -1,0 +1,205 @@
+:root {
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --primary-color: #2c3e50;
+    --card-bg: #ffffff;
+    --status-safe-color: #198754;
+    --status-safe-bg: #e8f5e9;
+    --status-alert-color: #dc3545;
+    --status-alert-bg: #fdf2f2;
+    --border-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 768px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #6c757d;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.search-container {
+    margin-bottom: 2rem;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    border: 2px solid #dee2e6;
+    border-radius: var(--border-radius);
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+#searchInput:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.result-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Card Base */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-left: 8px solid #ccc;
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Lógica de Cores Baseada no Status Fiscal */
+.card.status-safe {
+    border-left-color: var(--status-safe-color);
+    background-color: var(--status-safe-bg);
+}
+
+.card.status-alert {
+    border-left-color: var(--status-alert-color);
+    background-color: var(--status-alert-bg);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card-header h2 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+}
+
+.ncm-badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.rule-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.rule-item {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 1.2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.rule-item h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rule-item p {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+}
+
+.rule-item strong {
+    color: #333;
+}
+
+/* Base Legal dentro do Card */
+.legal-basis {
+    grid-column: 1 / -1; 
+    background-color: rgba(44, 62, 80, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #495057;
+    border-left: 4px solid var(--primary-color);
+}
+
+.legal-basis strong {
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Aviso de Responsabilidade (Disclaimer) */
+.disclaimer {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background-color: #fff3cd;
+    border: 1px solid #ffe69c;
+    border-radius: var(--border-radius);
+    color: #664d03;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.disclaimer strong {
+    font-weight: 700;
+    color: #000;
+}
+
+@media (max-width: 600px) {
+    .rule-group {
+        grid-template-columns: 1fr;
+    }
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+}

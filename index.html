@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultor Fiscal Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Consultor Fiscal Inteligente</h1>
+            <p>Diagnóstico tributário para o setor cultural, artesanal e economia criativa do Pará</p>
+        </header>
+        
+        <main>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Digite o NCM ou o nome do produto..." autocomplete="off">
+            </div>
+            
+            <div id="resultArea" class="result-area">
+                <!-- Os Cards de Diagnóstico serão injetados aqui via JavaScript -->
+            </div>
+        </main>
+
+        <!-- Aviso Legal Fixo no Rodapé -->
+        <footer class="disclaimer">
+            <p>⚠️ <strong>Aviso:</strong> Este diagnóstico possui caráter estritamente orientativo e não substitui a consultoria especializada. A legislação tributária sofre alterações constantes. <strong>Consulte sempre um contador</strong> para uma análise aprofundada do cenário fiscal da sua empresa.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
